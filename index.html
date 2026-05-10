@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>AI Dyslexie - OCR</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <!-- OpenDyslexic -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/antijingoist/open-dyslexic/opendyslexic.css">
+
+  <!-- Dyslexie Font (version libre compatible) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/AbdallahHemdan/Dyslexie-Font-Family/dyslexie.css">
+  <!-- CSS principal -->
+  <link rel="stylesheet" href="static/style.css">
+</head>
+
+<body class="dyslexic-mode font-default">
+
+  <div class="page-shell">
+    <!-- Bandeau / titre style Canva -->
+    <header class="hero">
+      <div class="hero-text">
+        <h1>AI Dyslexie</h1>
+        <p>
+          Un lecteur intelligent pour PDF et images, pensé pour la dyslexie :
+          texte adapté, mots difficiles soulignés, lecture à voix haute.
+        </p>
+        <!-- Bouton qui descend vers l’outil -->
+        <a href="#appStart" class="hero-btn">Commencer la lecture</a>
+      </div>
+    </header>
+
+    <!-- Carte centrale avec l’application -->
+    <main class="app-card">
+      <div class="container">
+
+        <!-- Barre d’outils lecture -->
+        <div id="readingToolbar">
+          <button id="togglePrefsBtn">Préférences de lecture ⚙️</button>
+        </div>
+
+        <!-- Panneau de préférences -->
+        <div id="readingPrefs" class="prefs-panel hidden">
+          <h3>Préférences de lecture</h3>
+
+          <!-- Taille du texte -->
+          <div class="prefs-group">
+            <label for="fontSizeRange">Taille du texte</label>
+            <input type="range" id="fontSizeRange" min="14" max="26" value="18">
+          </div>
+
+          <!-- Espacement des lignes -->
+          <div class="prefs-group">
+            <label for="spacingToggle">Espacement des lignes</label>
+            <label class="switch">
+              <input type="checkbox" id="spacingToggle">
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <!-- Choix de police -->
+          <div class="prefs-group">
+            <span>Police</span><br>
+            <label><input type="radio" name="fontChoice" value="default" checked> Standard</label><br>
+            <label><input type="radio" name="fontChoice" value="lexend"> Lexend</label><br>
+            <label><input type="radio" name="fontChoice" value="comic"> Comic-style</label>
+            <input type="radio" name="font-Choice" value="opendys"> OpenDyslexic<br>
+            <input type="radio" name="font-Choice" value="dyslexie"> Dyslexie Font<br>
+          </div>
+
+          <!-- Thèmes -->
+          <div class="prefs-group">
+            <span>Thème de page</span>
+            <div class="theme-row">
+              <button class="theme-btn" data-bg="#fdf6e3" data-color="#222"></button>
+              <button class="theme-btn" data-bg="#ffffff" data-color="#111"></button>
+              <button class="theme-btn" data-bg="#1f2933" data-color="#f9fafb"></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- === Début de l’outil OCR (ancre pour le bouton) === -->
+        <div id="appStart"></div>
+
+        <!-- Ligne de boutons du haut -->
+        <button id="fileButton">Choisir un fichier</button>
+        <input
+          type="file"
+          id="fileInput"
+          accept=".png,.jpg,.jpeg,.pdf"
+          style="display:none"
+        />
+
+        <span id="fileName">Aucun fichier choisi</span>
+        <button id="analyzeBtn">Analyser l'image / PDF</button>
+
+        <h2>Texte détecté</h2>
+
+        <label>
+          <input type="checkbox" id="toggleDys" checked>
+          Activer le mode dyslexie
+        </label>
+
+        <p id="status"><em>En attente…</em></p>
+
+        <!-- Texte brut (caché, sert seulement en interne si besoin) -->
+        <textarea
+          id="result"
+          rows="20"
+          cols="120"
+          placeholder="Le texte OCR apparaîtra ici..."
+          style="display:none;"
+        ></textarea>
+
+        <!-- Ligne de boutons en bas -->
+        <div class="actions-row">
+          <button id="copyBtn">Copier</button>
+          <button id="speakBtn">Lire à voix haute</button>
+          <button id="stopBtn">Stop</button>
+          <button id="exportPdfBtn">Exporter en PDF</button>
+        </div>
+
+        <!-- Bloc pédagogique avec mots longs / difficiles -->
+        <div id="pedagoBlock">
+          <h3>Version pédagogique du texte</h3>
+
+          <p class="pedago-legend">
+            <span class="word-sample-long">mot long</span> = mot long •
+            <span class="word-sample-hard">mot difficile</span> = mot technique
+          </p>
+
+          <div id="pedagoText"></div>
+        </div>
+
+      </div>
+    </main>
+    <div id="wordTooltip"></div>
+
+  </div>
+
+  <!-- jsPDF pour l’export PDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <!-- Script principal -->
+  <script src="static/script.js"></script>
+</body>
+</html>

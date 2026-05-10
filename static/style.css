@@ -1,0 +1,417 @@
+/* Import de la police OpenDyslexic (si dispo en ligne) */
+@import url('https://fonts.cdnfonts.com/css/open-dyslexic');
+
+/* =========================
+   STYLE GLOBAL DE LA PAGE
+   ========================= */
+/* Fond global type Canva */
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background: radial-gradient(circle at top left, #fde7c7, #f7f1e8 40%, #e5ecff 90%);
+  color: #222;
+}
+
+/* Wrapper global */
+.page-shell {
+  width: 100%;
+  max-width: 1200px;
+  padding: 32px 24px 48px;
+}
+
+/* Bandeau titre / hero */
+.hero {
+  margin-bottom: 24px;
+}
+
+.hero-text h1 {
+  font-size: 34px;
+  margin: 0 0 8px;
+}
+
+.hero-text p {
+  max-width: 620px;
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 0 0 16px;
+}
+
+.hero-btn {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: none;
+  background: #111827;
+  color: #f9fafb;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* Carte centrale contenant ton app */
+.app-card {
+  background: #fffdf8;
+  border-radius: 18px;
+  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.18);
+  padding: 24px 28px 28px;
+}
+
+/* On garde ta .container mais on la rend full largeur dans la carte */
+.app-card .container {
+  margin: 0;
+  padding: 0;
+}
+
+
+/* Conteneur centré */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Titre principal */
+h2 {
+  margin-top: 20px;
+}
+
+/* =========================
+   BARRE DU HAUT (BOUTONS)
+   ========================= */
+.top-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+/* Nom du fichier affiché */
+#fileName {
+  font-size: 14px;
+  font-style: italic;
+}
+
+/* =========================
+   ZONE DE TEXTE / RÉSULTAT
+   ========================= */
+#result {
+  width: 100%;
+  max-width: 800px;          /* limite la largeur → plus lisible */
+  min-height: 350px;
+  box-sizing: border-box;
+  margin-top: 10px;
+  resize: vertical;
+  font-family: inherit;
+  white-space: pre-wrap;     /* respecte les sauts de ligne (\n\n) */
+}
+
+/* =========================
+   BOUTONS
+   ========================= */
+button {
+  margin-top: 10px;
+  margin-right: 8px;
+  padding: 6px 12px;
+  cursor: pointer;
+  border-radius: 4px;
+  border: 1px solid #b0a58c;
+  background-color: #f7f0dc;
+}
+
+/* Ligne de boutons du bas */
+.actions-row {
+  margin-top: 10px;
+}
+
+/* =========================
+   MODE DYSLEXIE ACTIVÉ
+   ========================= */
+body.dyslexic-mode {
+  font-family: 'OpenDyslexic', 'Arial', sans-serif;
+}
+
+/* Style spécial pour la zone de lecture en mode dyslexie */
+body.dyslexic-mode #result {
+  background-color: #fdf7e3;    /* fond encore plus doux */
+  color: #111;
+  font-size: 18px;              /* texte plus gros */
+  line-height: 1.7;             /* plus d'espace entre les lignes */
+  letter-spacing: 0.06em;       /* espace entre les lettres */
+  word-spacing: 0.18em;         /* espace entre les mots */
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #d3c9aa;
+}
+
+/* Texte de statut ("Analyse terminée", etc.) */
+#status {
+  margin-top: 10px;
+  font-style: italic;
+}
+
+#pedagoBlock {
+  margin-top: 20px;
+  max-width: 800px;
+  padding: 12px;
+  background-color: #f9f2dd;
+  border-radius: 8px;
+  border: 1px solid #dec9a3;
+}
+
+#pedagoText {
+  margin-top: 8px;
+  line-height: 1.8;
+}
+
+/* Style de base d'un mot */
+.word {
+  padding: 0 1px;
+}
+
+/* Mot long (>= 8 lettres) */
+.word-long {
+  text-decoration: underline;
+  text-decoration-color: #e6b800;
+  text-decoration-thickness: 2px;
+}
+
+/* Mot difficile : souligné bleu (important) */
+.word-hard {
+  text-decoration: underline;
+  text-decoration-color: #2563eb;
+  text-decoration-thickness: 3px;
+  font-weight: 600;
+}
+
+
+/* Légende du bloc pédagogique */
+.pedago-legend {
+  font-size: 13px;
+  color: #555;
+}
+
+/* Samples de la légende */
+.word-sample-long {
+  background-color: #ffe9b3;
+  border-bottom: 2px solid #f0b400;
+  padding: 0 2px;
+}
+
+.word-sample-hard {
+  background-color: #d6ecff;
+  border-bottom: 2px solid #3b82f6;
+  padding: 0 2px;
+  font-weight: 600;
+}
+/* Barre d’outils lecture */
+#readingToolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 8px;
+}
+
+#readingToolbar button {
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid #d0c3a0;
+  background-color: #f4e6c7;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+/* Panneau de préférences flottant */
+.prefs-panel {
+  position: fixed;
+  top: 70px;
+  right: 20px;
+  width: 260px;
+  background: #fffef9;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  padding: 14px 16px;
+  z-index: 1000;
+  border: 1px solid #e3d5b0;
+}
+
+.prefs-panel.hidden {
+  display: none;
+}
+
+.prefs-panel h3 {
+  margin-top: 0;
+  font-size: 15px;
+  margin-bottom: 10px;
+}
+
+/* Groupes */
+.prefs-group {
+  margin-bottom: 12px;
+  font-size: 13px;
+}
+
+.prefs-group label {
+  font-size: 13px;
+}
+
+/* Slider taille texte */
+#fontSizeRange {
+  width: 100%;
+}
+
+/* Switch ON/OFF (espacement) */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 42px;
+  height: 22px;
+  margin-left: 8px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  background-color: #ccc;
+  border-radius: 22px;
+  transition: .3s;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 16px;
+  width: 16px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  border-radius: 50%;
+  transition: .3s;
+}
+
+.switch input:checked + .slider {
+  background-color: #f0b400;
+}
+
+.switch input:checked + .slider:before {
+  transform: translateX(18px);
+}
+
+/* Thèmes */
+.theme-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.theme-btn {
+  width: 28px;
+  height: 24px;
+  border-radius: 4px;
+  border: 1px solid #b3a27b;
+  cursor: pointer;
+  padding: 0;
+}
+
+/* Appliquer la font sur la zone de lecture */
+#pedagoText {
+  font-size: 18px; /* valeur de base */
+}
+
+/* Polices (tu peux charger Lexend via Google Fonts si tu veux aller plus loin) */
+.font-default {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.font-lexend {
+  font-family: "Lexend", system-ui, sans-serif;
+}
+
+.font-comic {
+  font-family: "Comic Sans MS", "Comic Neue", system-ui, sans-serif;
+}
+/* Bloc définition à droite */
+#wordTooltip {
+  position: fixed;
+  top: 50%;
+  right: 24px;
+  transform: translateY(-50%);
+  width: 260px;
+  max-height: 60vh;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #1f1f24;
+  color: #f5f5f7;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+  overflow-y: auto;
+  display: none;          /* caché par défaut */
+  z-index: 1000;
+}
+
+/* Style des mots survolables */
+.word-with-def {
+  cursor: help;
+}
+
+.pedago-heading {
+  font-weight: 700;
+  margin-top: 16px;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Chaque phrase affichée comme une ligne lisible */
+.pedago-line {
+  margin: 2px 0;
+  max-width: 75ch;
+  line-height: 1.4;
+}
+
+
+/* Espace entre paragraphes (optionnel) */
+.pedago-paragraph-space {
+  height: 8px;
+}
+
+.pedago-line {
+  position: relative;
+  margin: 4px 0;
+  padding-left: 1.2rem;
+  max-width: 72ch;        /* évite les lignes trop longues */
+  line-height: 1.5;
+}
+#pedagoText {
+  max-width: 75ch;       /* largeur de colonne confortable */
+  margin-top: 8px;
+}
+
+#pedagoText p {
+  margin: 4px 0;
+  line-height: 1.6;
+}
+
+.font-standard {
+  font-family: Arial, sans-serif;
+}
+
+.font-lexend {
+  font-family: 'Lexend', sans-serif;
+}
+
+.font-opendys {
+  font-family: 'OpenDyslexic', sans-serif;
+}
+
+.font-dyslexie {
+  font-family: 'Dyslexie', sans-serif;
+}
+
